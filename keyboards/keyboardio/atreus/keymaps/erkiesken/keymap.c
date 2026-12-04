@@ -87,21 +87,21 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [GAME] = LAYOUT(
     KC_MINS,  KC_Q,  KC_W,  KC_E,   KC_R,                               KC_Y,    KC_U,      KC_I,     KC_O,    KC_QUOT,
     KC_LSFT,  KC_A,  KC_S,  KC_D,   KC_F,                               KC_H,    KC_J,      KC_K ,    KC_L,    KC_P,
-    KC_LCTL,  KC_Z,  KC_X,  KC_C,   KC_V,   LSFT(KC_CAPS),   TO(COLE),  KC_N,    KC_M,      KC_COMM,  KC_DOT,  KC_SCLN,
+    KC_LCTL,  KC_Z,  KC_X,  KC_C,   KC_V,  CAPSLOCK,         TO(COLE),  KC_N,    KC_M,      KC_COMM,  KC_DOT,  KC_SCLN,
     KC_LALT,  KC_LEFT, KC_RIGHT, LT(FUNL, KC_TAB), KC_SPC, LT(NSL, KC_ESC),
                                                    KC_ENT, LT(NSL, KC_BSPC), LT(FUNL, KC_DEL), KC_DOWN, KC_UP, KC_SLSH
   ),
   [COLE] = LAYOUT(
-    KC_MINS,  KC_W,       KC_F,       KC_P,       KC_B,                                                      KC_J,   KC_L,    KC_U,     KC_Y,      KC_QUOT,
-    KC_Q,     MODS_CM_R,  MODS_CM_S,  MODS_CM_T,  MODS_G,                                                    MODS_CM_M, MODS_CM_N,  MODS_CM_E,   MODS_CM_I,    KC_SCLN,
-    MODS_A,   MODS_X,     KC_C,       KC_D,       KC_V,     KC_TILDE,                             TO(BASE),  KC_K,   KC_H,    KC_COMM,  MODS_DOT,  MODS_CM_O,
+    KC_MINS,  KC_W,       KC_F,       KC_P,       KC_B,                                                      KC_J,      KC_L,      KC_U,      KC_Y,      KC_QUOT,
+    KC_Q,     MODS_CM_R,  MODS_CM_S,  MODS_CM_T,  MODS_G,                                                    MODS_CM_M, MODS_CM_N, MODS_CM_E, MODS_CM_I, KC_SCLN,
+    MODS_A,   MODS_X,     KC_C,       KC_D,       KC_V,     KC_TILDE,                             TO(BASE),  KC_K,      KC_H,      KC_COMM,   MODS_DOT,  MODS_CM_O,
     KC_Z,     KC_LEFT,    KC_RIGHT,   LT(MEDR,    KC_TAB),  LT(NAVR, KC_SPC),  LT(MOUR, KC_ESC),
                                                                 LT(NSSL, KC_ENT),  LT(NSL, KC_BSPC),  LT(FUNL, KC_DEL), KC_DOWN,  KC_UP,     KC_SLSH
   ),
   [NAVR] = LAYOUT(
-    X_NA,    X_NA,    X_NA,    X_NA,    X_NA,                                 X_NA,    X_NA,    X_NA,  X_NA,      X_NA,
-    X_NA,    OSM(MOD_LALT), OSM(MOD_LCTL), OSM(MOD_LSFT), X_NA,               KC_LEFT, KC_DOWN, KC_UP, KC_RGHT,   KC_CAPS,
-    OSM(MOD_LGUI), OSM(MOD_RALT), X_NA,    X_NA,    X_NA,    X_NA,   X_NA,    KC_HOME, KC_END,  KC_PGUP, KC_PGDN, KC_INS,
+    X_NA,    X_NA,    X_NA,    X_NA,    X_NA,                                 X_NA,    X_NA,    X_NA,    X_NA,      X_NA,
+    X_NA,    OSM(MOD_LALT), OSM(MOD_LCTL), OSM(MOD_LSFT), X_NA,               KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT,   KC_CAPS,
+    OSM(MOD_LGUI), OSM(MOD_RALT), X_NA,    X_NA,    X_NA,    X_NA,   X_NA,    KC_HOME, KC_PGDN, KC_PGUP, KC_END,    KC_INS,
     X_NA,    X_NA,    X_NA,    X_NA,    X_NA,    X_NA,   KC_ENT,  KC_BSPC, KC_DEL,  X_NA,    X_NA,    X_NA
   ),
   [MOUR] = LAYOUT(
@@ -133,7 +133,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [NSSL] = LAYOUT(
     KC_EXLM, KC_AT,   KC_LBRC, KC_RBRC, KC_SLSH,                  X_NA,    X_NA,    X_NA,    X_NA,    KC_QUOT,
     KC_HASH, KC_DLR,  KC_LPRN, KC_RPRN, KC_ASTR,                  KC_AMPR, KC_LSFT, KC_LCTL, KC_LALT, X_NA,
-    KC_PERC, KC_CIRC, KC_LCBR, KC_RCBR, KC_BSLS, CAPSLOCK, X_NA,  KC_PIPE, X_NA,    X_NA,    KC_ALGR, LGUI_T(KC_COLN),
+    KC_PERC, KC_CIRC, KC_LCBR, KC_RCBR, KC_BSLS, KC_TILDE, X_NA,  KC_PIPE, X_NA,    X_NA,    KC_ALGR, LGUI_T(KC_COLN),
     KC_GRV,  KC_LT,   KC_GT,   KC_EQL,  KC_SPC,  KC_SCLN, X_NA,   X_NA,    X_NA,    X_NA,    X_NA,    KC_SLSH
   )
 };
