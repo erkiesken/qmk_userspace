@@ -1,0 +1,13 @@
+{
+    "userspace_version": "1.1",
+    "build_targets": [
+        ["keyboardio/atreus", "erkiesken"],
+        [
+            "atreus62",
+            "erkiesken",
+            {
+                "CONVERT_TO": "liatris"
+            }
+        ]
+    ]
+}
