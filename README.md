@@ -9,6 +9,7 @@ Personal QMK userspace with my keymaps. For generic userspace usage, see the
 |---|---|
 | `keyboards/keyboardio/atreus/keymaps/erkiesken/` | Keyboardio Atreus keymap |
 | `keyboards/atreus62/keymaps/erkiesken/` | Atreus62 keymap (Liatris controller) |
+| `keyboards/s_ol/0xc_pad/keymaps/minecraft/` | s-ol 0xC.pad macropad, Minecraft keys + custom RGB effect |
 | `users/erkiesken/` | Shared `rules.mk` / `config.h` (combos, caps word, mouse keys, tapping) |
 | `qmk.json` | Build targets for `qmk userspace-compile` |
 
@@ -56,10 +57,22 @@ isn't enabled in this build.
 Note: with a converter active, pins use Pro Micro names (`D3`, `B4`, …) or raw
 RP2040 numbers (`24` for the Liatris power LED). `GPxx` names are not defined.
 
+## s-ol 0xC.pad (minecraft)
+
+```sh
+qmk compile -kb s_ol/0xc_pad -km minecraft
+qmk flash   -kb s_ol/0xc_pad -km minecraft
+```
+
+Output: `s_ol_0xc_pad_minecraft.hex`. The default RGB mode is the custom
+`RGB_TESTING` effect from `rgb_matrix_user.inc`. Its keymap name isn't
+`erkiesken`, so `users/erkiesken/` is not applied to it.
+
 ## Notes from migrating off the old qmk_firmware fork
 
 These came up when moving from the old fork (`~/my/repos/qmk_firmware_my`) to current QMK:
 
+- RGB matrix keycodes were renamed: `RGB_RMOD` → `RM_PREV` (`RGB_*` now means underglow only).
 - Mouse keycodes were renamed: `KC_MS_L` → `MS_LEFT`, `KC_WH_U` → `MS_WHLU`, `KC_BTN1` → `MS_BTN1`, and so on.
 - Combos: QMK now counts `key_combos[]` itself, so drop `COMBO_LEN` / `COMBO_COUNT`.
 - `TAPPING_FORCE_HOLD` was replaced by `#define QUICK_TAP_TERM 0`.
