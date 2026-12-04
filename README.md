@@ -30,6 +30,9 @@ Firmware files end up in this folder (`*.hex`, `*.uf2`).
 qmk userspace-compile
 ```
 
+Shortcuts for the commands below are in `dotree.dt`. Run `dotree -l` in this folder
+(`c` = compile, `f` = flash; e.g. `dotree -l ca` compiles the Atreus, `dotree -l C` builds everything).
+
 ## Keyboardio Atreus
 
 ```sh

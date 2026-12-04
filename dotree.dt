@@ -1,0 +1,34 @@
+# Local keyboard commands, run with `dotree -l` from this repo.
+# https://github.com/KnorrFG/dotree
+
+menu root {
+  c: compile
+  f: flash
+
+  # All userspace targets from qmk.json
+  C: "qmk userspace-compile"
+
+  l: "qmk userspace-list"
+  d: "qmk userspace-doctor"
+
+  # Update qmk_firmware checkout and its submodules
+  U: "git -C ~/code/qmk_firmware pull --ff-only && qmk git-submodule"
+}
+
+menu compile {
+  # Keyboardio Atreus
+  a: "qmk compile -kb keyboardio/atreus -km erkiesken"
+  # Beekeeb Hotreus62 (atreus62 + Liatris)
+  h: "qmk compile -kb atreus62 -km erkiesken -e CONVERT_TO=liatris"
+  # s-ol 0xC.pad
+  p: "qmk compile -kb s_ol/0xc_pad -km minecraft"
+}
+
+menu flash {
+  # Keyboardio Atreus
+  a: "qmk flash -kb keyboardio/atreus -km erkiesken"
+  # Beekeeb Hotreus62 (atreus62 + Liatris)
+  h: "qmk flash -kb atreus62 -km erkiesken -e CONVERT_TO=liatris"
+  # s-ol 0xC.pad
+  p: "qmk flash -kb s_ol/0xc_pad -km minecraft"
+}
