@@ -39,9 +39,9 @@ enum combos {
 };
 
 const uint16_t PROGMEM caps_combo[] = {MODS_F, MODS_J, COMBO_END};
-const uint16_t PROGMEM minus_combo[] = {KC_G, KC_H, COMBO_END};
-const uint16_t PROGMEM under_combo[] = {KC_G, KC_N, COMBO_END};
-const uint16_t PROGMEM equal_combo[] = {KC_G, KC_Y, COMBO_END};
+const uint16_t PROGMEM minus_combo[] = {MODS_G, MODS_H, COMBO_END};
+const uint16_t PROGMEM under_combo[] = {MODS_G, KC_N, COMBO_END};
+const uint16_t PROGMEM equal_combo[] = {MODS_G, KC_Y, COMBO_END};
 
 combo_t key_combos[] = {
   // [CMB_CAPS] = COMBO(caps_combo, LSFT(KC_CAPS)),
