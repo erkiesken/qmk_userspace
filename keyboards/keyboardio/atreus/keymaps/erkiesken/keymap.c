@@ -39,9 +39,9 @@ enum combos {
 };
 
 const uint16_t PROGMEM caps_combo[] = {MODS_F, MODS_J, COMBO_END};
-const uint16_t PROGMEM minus_combo[] = {MODS_G, MODS_H, COMBO_END};
-const uint16_t PROGMEM under_combo[] = {MODS_G, KC_N, COMBO_END};
-const uint16_t PROGMEM equal_combo[] = {MODS_G, KC_Y, COMBO_END};
+const uint16_t PROGMEM minus_combo[] = {KC_B, MODS_H, COMBO_END};
+const uint16_t PROGMEM under_combo[] = {KC_B, KC_N, COMBO_END};
+const uint16_t PROGMEM equal_combo[] = {KC_B, KC_Y, COMBO_END};
 
 combo_t key_combos[] = {
   // [CMB_CAPS] = COMBO(caps_combo, LSFT(KC_CAPS)),
@@ -50,6 +50,32 @@ combo_t key_combos[] = {
   [CMB_UNDER] = COMBO_ACTION(under_combo),
   [CMB_EQUAL] = COMBO_ACTION(equal_combo),
 };
+
+// The symbol combos must start with B, so fast rolls like "nb" (N pressed
+// before B) don't trigger them.
+bool get_combo_must_press_in_order(uint16_t combo_index, combo_t *combo) {
+  switch (combo_index) {
+    case CMB_MINUS:
+    case CMB_UNDER:
+    case CMB_EQUAL:
+      return true;
+    default:
+      return false;
+  }
+}
+
+// Tighter window for the symbol combos so cross-hand rolls
+// ("by", "bh", "bn") are less likely to be read as a chord.
+uint16_t get_combo_term(uint16_t combo_index, combo_t *combo) {
+  switch (combo_index) {
+    case CMB_MINUS:
+    case CMB_UNDER:
+    case CMB_EQUAL:
+      return 50;
+    default:
+      return COMBO_TERM;
+  }
+}
 
 void process_combo_event(uint16_t combo_index, bool pressed) {
   switch(combo_index) {
